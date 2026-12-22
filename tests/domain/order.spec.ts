@@ -24,7 +24,7 @@ describe('Order', () => {
       const events = order.events
       expect(events).toHaveLength(1)
       expect(events[0]).toBeInstanceOf(OrderCreated)
-      expect(events[0]?.aggregateId).toBe('ORDER-001')
+      expect(events[0].aggregateId).toBe('ORDER-001')
     })
   })
 
@@ -40,9 +40,9 @@ describe('Order', () => {
       order.addItem(productSku, quantity, unitPrice)
 
       expect(order.items).toHaveLength(1)
-      expect(order.items[0]?.productSku.value).toBe('LAPTOP-001')
-      expect(order.items[0]?.quantity.value).toBe(2)
-      expect(order.items[0]?.unitPrice.amount).toBe(999.99)
+      expect(order.items[0].productSku.value).toBe('LAPTOP-001')
+      expect(order.items[0].quantity.value).toBe(2)
+      expect(order.items[0].unitPrice.amount).toBe(999.99)
     })
 
     it('should emit ItemAddedToOrder event when adding item', () => {
@@ -78,7 +78,7 @@ describe('Order', () => {
       order.addItem(productSku, new Quantity(2), unitPrice)
 
       expect(order.items).toHaveLength(1)
-      expect(order.items[0]?.quantity.value).toBe(3)
+      expect(order.items[0].quantity.value).toBe(3)
       expect(order.events).toHaveLength(3) // OrderCreated + 2 ItemAddedToOrder
     })
 
@@ -109,8 +109,8 @@ describe('Order', () => {
       order.addItem(mouse, new Quantity(2), new Money(29.99, usd))
 
       expect(order.items).toHaveLength(2)
-      expect(order.items[0]?.productSku.value).toBe('LAPTOP-001')
-      expect(order.items[1]?.productSku.value).toBe('MOUSE-001')
+      expect(order.items[0].productSku.value).toBe('LAPTOP-001')
+      expect(order.items[1].productSku.value).toBe('MOUSE-001')
     })
   })
 

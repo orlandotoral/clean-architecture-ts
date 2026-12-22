@@ -10,7 +10,8 @@ export async function buildServer(dependencies: ServerDependencies) {
   // Presentation layer (Controllers)
   const orderController = new OrderController(
     dependencies.createOrderUseCase,
-    dependencies.addItemToOrderUseCase
+    dependencies.addItemToOrderUseCase,
+    dependencies.logger
   )
 
   // Register routes
@@ -18,6 +19,7 @@ export async function buildServer(dependencies: ServerDependencies) {
 
   // Health check endpoint
   server.get('/health', async () => {
+    dependencies.logger.info('Health check endpoint called')
     return { status: 'ok', timestamp: new Date().toISOString() }
   })
 

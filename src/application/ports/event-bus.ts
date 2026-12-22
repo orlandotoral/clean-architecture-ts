@@ -1,5 +1,5 @@
 import { DomainEvent } from '../../domain/events/domain-event.js'
-import type { Result } from '../../shared/result.js'
+import { type Result } from '../../shared/result.js'
 import { AppError } from '../errors.js'
 
 export interface EventBus {

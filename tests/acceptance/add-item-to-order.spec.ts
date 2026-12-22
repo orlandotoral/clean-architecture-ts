@@ -44,10 +44,10 @@ describe('AddItemToOrder - Acceptance Test', () => {
       if (isOk(orderResult)) {
         const updatedOrder = orderResult.data
         expect(updatedOrder.items).toHaveLength(1)
-        expect(updatedOrder.items[0]?.productSku.value).toBe('LAPTOP-001')
-        expect(updatedOrder.items[0]?.quantity.value).toBe(2)
-        expect(updatedOrder.items[0]?.unitPrice.amount).toBe(999.99)
-        expect(updatedOrder.items[0]?.unitPrice.currency.code).toBe('USD')
+        expect(updatedOrder.items[0].productSku.value).toBe('LAPTOP-001')
+        expect(updatedOrder.items[0].quantity.value).toBe(2)
+        expect(updatedOrder.items[0].unitPrice.amount).toBe(999.99)
+        expect(updatedOrder.items[0].unitPrice.currency.code).toBe('USD')
       }
     })
 
@@ -115,8 +115,8 @@ describe('AddItemToOrder - Acceptance Test', () => {
       if (isOk(orderResult)) {
         const updatedOrder = orderResult.data
         expect(updatedOrder.items).toHaveLength(1)
-        expect(updatedOrder.items[0]?.productSku.value).toBe('KEYBOARD-001')
-        expect(updatedOrder.items[0]?.quantity.value).toBe(3) // 1 + 2
+        expect(updatedOrder.items[0].productSku.value).toBe('KEYBOARD-001')
+        expect(updatedOrder.items[0].quantity.value).toBe(3) // 1 + 2
       }
     })
 
